@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.drumkit {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 440px;
+  height: 956px;
+  padding: 16px;
+  gap: 8px;
+  background: #DAE1D1;
+  margin: 0 auto;
+}
+
+.waveform-visualizer {
+  background-color: #028b5a;
+  height: 195px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.waveform-inner-shadow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0px 0px 6px 9px #2d2451;
+}
+
+#waveform {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.instrument-pads {
+  background-color: #7d6e78;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 32px;
+  width: 100%;
+  min-width: 0;
+  border-radius: 8px;
+  flex: 1;
+}
+
+.instrument-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.instrument-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: normal;
+  color: white;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.drum-pad {
+  background-color: #9aabbd;
+  width: 164px;
+  min-width: 164px;
+  height: 164px;
+  border: none;
+  border-radius: 5px;
+  box-shadow: 8px -4px 4px 0px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #2d2451;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.drum-pad:hover {
+  background-color: #a8b9cb;
+}
+
+.drum-pad:active,
+.drum-pad.pressed {
+  transform: translate(2px, -2px);
+  box-shadow: 4px -2px 2px 0px rgba(0, 0, 0, 0.3);
+}
+
+.drum-pad:focus {
+  outline: 2px solid #2d2451;
+  outline-offset: 2px;
+}
+
+.drum-pad:focus:not(:focus-visible) {
+  outline: none;
+}
